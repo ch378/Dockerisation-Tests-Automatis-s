@@ -1,0 +1,42 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Docker / Redis data
+dump.rdb
+appendonly.aof
+appendonlydir/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Models / cache lourds
+models/
+.cache/
+huggingface/
+sentence_transformers/
+
+# Node / frontend
+node_modules/
+dist/
+build/
+
+# Screenshots inutiles
+*.png
+*.jpg
+*.jpeg

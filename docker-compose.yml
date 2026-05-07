@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+  redis-stack:
+    image: redis/redis-stack:latest
+    container_name: redis-stack-rag
+    ports:
+      - "6379:6379"
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "6379", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - redis_data:/data
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: api-rag
+    ports:
+      - "8000:8000"
+    environment:
+      REDIS_HOST: redis-stack
+      REDIS_PORT: 6379
+      REDIS_URL: redis://redis-stack:6379
+      INDEX_NAME: rag_index
+      DOC_PREFIX: doc:
+      EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
+      VECTOR_DIM: 384
+      DISTANCE_METRIC: COSINE
+      CHUNK_SIZE: 700
+      CHUNK_OVERLAP: 120
+      DOCUMENTS_DIR: documents
+    depends_on:
+      redis-stack:
+        condition: service_healthy
+    volumes:
+      - ./api/documents:/app/documents
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend-rag
+    ports:
+      - "3000:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  redis_data:

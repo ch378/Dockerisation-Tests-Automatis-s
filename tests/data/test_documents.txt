@@ -1,0 +1,9 @@
+FastAPI est un framework Python moderne utilisé pour créer des APIs REST rapides, performantes et faciles à maintenir.
+
+Redis Stack est une version avancée de Redis qui permet de stocker des données vectorielles et d’effectuer des recherches sémantiques avec des index HNSW.
+
+Un chatbot RAG combine la récupération d’informations pertinentes avec la génération d’une réponse à partir d’un contexte documentaire.
+
+La recherche sémantique utilise des embeddings pour comparer le sens des textes au lieu de chercher uniquement des mots identiques.
+
+Docker Compose permet d’orchestrer plusieurs services comme une API FastAPI, une base Redis Stack, un frontend et RedisInsight.
